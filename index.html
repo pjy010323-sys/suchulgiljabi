@@ -449,6 +449,13 @@
  ]
 }
 </script>
+<script>/* 2026-12-01 문의 경로: ?from= 표시나 들어온 곳(referrer)을 기억해 두었다가 견적 문의에 붙임 */
+(function(){try{var M={blog:'블로그',insta:'인스타',youtube:'유튜브',tiktok:'틱톡',threads:'스레드',facebook:'페이스북',kakao:'카톡',place:'플레이스',daangn:'당근'};
+var p=new URLSearchParams(location.search).get('from'),r=document.referrer||'',s='';
+if(p)s=M[p]||p;else if(r&&!/^https?:\/\/(www\.)?suchul\.kr/i.test(r)){var h=r.replace(/^https?:\/\//,'').split('/')[0];
+s=/blog\.naver|link\.naver/.test(h)?'블로그':/instagram/.test(h)?'인스타':/youtube|youtu\.be/.test(h)?'유튜브':/tiktok/.test(h)?'틱톡':/threads\./.test(h)?'스레드':/facebook|fb\./.test(h)?'페이스북':/kakao/.test(h)?'카톡':/search\.naver/.test(h)?'네이버 검색':/naver\.com/.test(h)?'네이버':/google\./.test(h)?'구글 검색':/daum\.net/.test(h)?'다음 검색':/bing\.com/.test(h)?'빙 검색':'다른 사이트('+h+')';}
+if(s){localStorage.setItem('qf_src',s);localStorage.setItem('qf_land',location.pathname);}
+else if(!localStorage.getItem('qf_src')){localStorage.setItem('qf_src','바로 접속(주소 입력·앱 안 링크)');localStorage.setItem('qf_land',location.pathname);}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -796,6 +803,9 @@
         position: pos,
         page: location.href
       };
+      // 2026-12-01: 어디서 들어왔는지 문의 내용 끝에 붙임 (텔레그램 알림·시트에 그대로 보임)
+      var qfSrc = "", qfLand = ""; try { qfSrc = localStorage.getItem("qf_src") || ""; qfLand = localStorage.getItem("qf_land") || ""; } catch (x) {}
+      if (qfSrc) { payload.carInfo += " / 📌 유입: " + qfSrc + (qfLand && qfLand !== "/" ? " (처음 본 페이지 " + decodeURIComponent(qfLand) + ")" : ""); payload.source = qfSrc; }
 
       btn.disabled = true;
       btn.textContent = '견적 확인 중…';
