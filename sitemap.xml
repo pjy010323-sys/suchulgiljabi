@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://suchul.kr/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
-  <url><loc>https://suchul.kr/guide/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://suchul.kr/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://suchul.kr/guide/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://suchul.kr/guide/genesis-bh-scrap-vs-export-price/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://suchul.kr/guide/car-tax-refund-after-selling-car/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://suchul.kr/guide/k3-scrap-price-vs-export/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://suchul.kr/guide/used-car-payment-not-received-steps/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://suchul.kr/guide/sm3-scrap-cost-vs-export/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
